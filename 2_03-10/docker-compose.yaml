@@ -1,0 +1,10 @@
+services:
+  backend:
+    image: zerekis/example-backend:latest
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: zerekis/example-frontend:latest
+    ports:
+      - "5001:5001"
