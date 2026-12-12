@@ -1,3 +1,4 @@
+
 services:
   frontend:
     image: zerekis/example-frontend
@@ -9,8 +10,16 @@ services:
     ports:
       - 8080:8080
     environment:
-      - REQUEST_ORIGIN=http://localhost:5001
-      - REDIS_HOST=redis
+      REQUEST_ORIGIN: http://localhost:5001
+      REDIS_HOST: redis
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: postgres
 
   redis:
     image: redis:7.2-alpine
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
