@@ -6,10 +6,12 @@ services:
   backend:
     image: zerekis/example-backend
     environment:
-      REQUEST_ORIGIN: http://localhost:5001
+      REQUEST_ORIGIN: http://localhost:8000
       REDIS_HOST: redis
       POSTGRES_HOST: db
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      POSTGRES_DATABASE: postgres
 
   redis:
     image: redis:7.2-alpine
